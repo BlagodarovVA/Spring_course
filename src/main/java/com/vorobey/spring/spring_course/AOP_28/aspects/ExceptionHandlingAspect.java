@@ -10,9 +10,10 @@ import org.springframework.stereotype.Component;
 @Order(20)
 public class ExceptionHandlingAspect {
 
-    @Before("MyPointcuts.allGetMethods()")
-    public void beforeGetExceptionHandlingAdvice() {
-        System.out.println("...beforeGetExceptionHandlingAdvice: ловим/обрабатываем " +
+    @Before("MyPointcuts.allAddMethods()")
+    public void beforeAddExceptionHandlingAdvice() {
+        System.out.println("...beforeAddExceptionHandlingAdvice: ловим/обрабатываем " +
                 "исключения при попытке получить книгу/журнал");
+        System.out.println("-------------------------------");
     }
 }

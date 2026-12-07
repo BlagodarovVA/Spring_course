@@ -1,6 +1,5 @@
 package com.vorobey.spring.spring_course.AOP_28.aspects;
 
-
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.springframework.core.annotation.Order;
@@ -11,8 +10,9 @@ import org.springframework.stereotype.Component;
 @Order(10)
 public class SecurityAspect {
 
-    @Before("MyPointcuts.allGetMethods()")
-    public void beforeGetSecurityBookAdvice() {
-        System.out.println("...beforeGetSecurityBookAdvice: проверка прав пользователя на получение");
+    @Before("MyPointcuts.allAddMethods()")
+    public void beforeAddSecurityBookAdvice() {
+        System.out.println("...beforeAddSecurityBookAdvice: проверка прав пользователя на получение");
+        System.out.println("-------------------------------");
     }
 }
