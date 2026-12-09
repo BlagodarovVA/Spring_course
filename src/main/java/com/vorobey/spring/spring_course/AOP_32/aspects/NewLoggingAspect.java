@@ -5,6 +5,9 @@ import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.springframework.stereotype.Component;
 
+import static com.vorobey.spring.spring_course.AOP_32.Test3.RED;
+import static com.vorobey.spring.spring_course.AOP_32.Test3.RESET;
+
 @Component
 @Aspect
 public class NewLoggingAspect {
@@ -13,13 +16,20 @@ public class NewLoggingAspect {
     public Object aroundReturnBookLoggingAdvice(ProceedingJoinPoint proceedingJoinPoint) throws Throwable {
         System.out.println("aroundReturnBookLoggingAdvice: в библиотеку пытаются вернуть книгу");
 
-        long  begin = System.currentTimeMillis();
-        Object targetMethodResult = proceedingJoinPoint.proceed();
-        targetMethodResult = "Преступление и наказание";
-        long  end = System.currentTimeMillis();
+//        long  begin = System.currentTimeMillis();
+        Object targetMethodResult = null;
+        try {
+            targetMethodResult = proceedingJoinPoint.proceed();
+        } catch (Exception e) {
+            System.out.println(RED + "aroundReturnBookLoggingAdvice: было поймано исключение " + e + RESET);
+//            targetMethodResult = "Неизвестное название книги";
+            throw e;    // пробрасываем исключение дальше, работа прекратиться, лог будет записан
+        }
+//        targetMethodResult = "Преступление и наказание";
+//        long  end = System.currentTimeMillis();
 
         System.out.println("aroundReturnBookLoggingAdvice: в библиотеку вернули книгу");
-        System.out.println("aroundReturnBookLoggingAdvice: время выполнения returnBook() = " + (end - begin) + " мс");
+//        System.out.println("aroundReturnBookLoggingAdvice: время выполнения returnBook() = " + (end - begin) + " мс");
         return targetMethodResult;
     }
 }
