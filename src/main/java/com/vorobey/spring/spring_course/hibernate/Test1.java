@@ -11,6 +11,14 @@ public class Test1 {
                 .configure("hibernate.cfg.xml")
                 .addAnnotatedClass(Employee.class)
                 .buildSessionFactory()) {
+
+            Session session = factory.getCurrentSession();
+            Employee emp = new Employee("Valery", "Blagodarov", "IT", 5000);
+            session.beginTransaction();
+            session.persist(emp);
+
+            session.getTransaction().commit();
         }
     }
 }
+
