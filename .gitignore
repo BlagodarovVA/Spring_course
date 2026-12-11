@@ -34,3 +34,4 @@ build/
 
 ### Hibernate ###
 hibernate.cfg.xml
+*/resources/
