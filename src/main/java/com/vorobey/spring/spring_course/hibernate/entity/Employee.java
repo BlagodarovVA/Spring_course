@@ -1,25 +1,28 @@
 package com.vorobey.spring.spring_course.hibernate.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name="employees")
 public class Employee {
 
     @Id                     // primary key
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private int id;
+
     @Column(name = "name")
     private String name;
+
     @Column(name = "surname")
     private String surname;
+
     @Column(name = "department")
     private String department;
+
     @Column(name = "salary")
     private int salary;
+
 
     public Employee() {
     }
