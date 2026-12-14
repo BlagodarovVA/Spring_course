@@ -23,9 +23,11 @@ public class Test4 {
             Session session = factory.getCurrentSession();
             session.beginTransaction();
 
+//            Employee emp = session.find(Employee.class, 1);
+//            emp.setSalary(7500);
 
-
-
+            session.createQuery("update Employee set salary = 1000 where name = 'Кандрат'")
+                    .executeUpdate();
 
 
             session.getTransaction().commit();

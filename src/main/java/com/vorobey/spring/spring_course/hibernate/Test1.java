@@ -17,7 +17,7 @@ public class Test1 {
                 .buildSessionFactory()) {
 
             Session session = factory.getCurrentSession();
-            Employee emp = new Employee("Кандрат", "Крапива", "Литература", 2000);
+            Employee emp = new Employee("Кандрат", "Кондратьев", "Литература", 2200);
             session.beginTransaction();
             session.persist(emp);           // сохранение в БД
 
