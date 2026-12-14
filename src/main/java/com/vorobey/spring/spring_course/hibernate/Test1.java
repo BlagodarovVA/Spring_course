@@ -10,17 +10,19 @@ public class Test1 {
     public static final String RED = "\u001B[31m";
 
     public static void main(String[] args) {
+        // try with resources - ресурсы освобождаются автоматически
         try (SessionFactory factory = new Configuration()
                 .configure("hibernate.cfg.xml")
                 .addAnnotatedClass(Employee.class)
                 .buildSessionFactory()) {
 
             Session session = factory.getCurrentSession();
-            Employee emp = new Employee("Michail", "Pobeditel", "Sales", 10000);
+            Employee emp = new Employee("Кандрат", "Крапива", "Литература", 2000);
             session.beginTransaction();
-            session.persist(emp);
+            session.persist(emp);           // сохранение в БД
 
             session.getTransaction().commit();
+
             System.out.println(GREEN + "Done!");
         }
     }
