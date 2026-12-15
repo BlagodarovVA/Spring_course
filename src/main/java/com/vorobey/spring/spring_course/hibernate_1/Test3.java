@@ -1,6 +1,6 @@
-package com.vorobey.spring.spring_course.hibernate;
+package com.vorobey.spring.spring_course.hibernate_1;
 
-import com.vorobey.spring.spring_course.hibernate.entity.Employee;
+import com.vorobey.spring.spring_course.hibernate_1.entity.Employee;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
