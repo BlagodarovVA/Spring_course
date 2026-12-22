@@ -6,7 +6,7 @@ import jakarta.persistence.*;
 @Table(name="employees")
 public class Employee {
 
-    @Id                                 // primary key
+    @Id                     // primary key
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private int id;
@@ -87,5 +87,13 @@ public class Employee {
 
     public void setSalary(int salary) {
         this.salary = salary;
+    }
+
+    public Detail getEmpDetail() {
+        return empDetail;
+    }
+
+    public void setEmpDetail(Detail empDetail) {
+        this.empDetail = empDetail;
     }
 }

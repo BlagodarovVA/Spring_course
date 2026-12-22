@@ -6,7 +6,7 @@ import jakarta.persistence.*;
 @Table(name="details")
 public class Detail {
 
-    @Id                         // primary key
+    @Id             // primary key
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private int id;
@@ -19,6 +19,9 @@ public class Detail {
 
     @Column(name = "email")
     private String email;
+
+    @OneToOne(mappedBy = "empDetail", cascade = {CascadeType.PERSIST, CascadeType.REFRESH})
+    private Employee employee;
 
     public Detail() {
     }
@@ -59,6 +62,14 @@ public class Detail {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public Employee getEmployee() {
+        return employee;
+    }
+
+    public void setEmployee(Employee employee) {
+        this.employee = employee;
     }
 
     @Override
