@@ -1,4 +1,4 @@
-package com.vorobey.spring.spring_course.hibernate_2.entity;
+package com.vorobey.spring.spring_course.hibernate_one_to_one.entity;
 
 import jakarta.persistence.*;
 
